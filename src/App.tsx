@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Calendar, Clock, Globe, Sparkles } from 'lucide-react';
 import { ResilientImage } from './components/ResilientImage';
+import { ThankYouPage } from './components/ThankYouPage';
 import { getCountdownParts, getNextSaturdayAtFivePM } from './lib/webinar';
 
 const EMBED_FORM_ID = 'JIlJx3SHGkYZ7dbXF6ZO';
@@ -125,9 +126,29 @@ function SocialIcons({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
   );
 }
 
+function isThankYouPath(pathname: string): boolean {
+  return pathname.replace(/\/+$/, '').toLowerCase() === '/thankyou';
+}
+
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [now, setNow] = useState(() => new Date());
   const sessionDate = useMemo(() => getNextSaturdayAtFivePM(new Date()), []);
+  const showThankYou = isThankYouPath(pathname);
+
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (showThankYou) {
+      document.title = 'Thank You — VeddicVibe Live Astrology Webinar';
+      return;
+    }
+    document.title = 'VeddicVibe — Free Live Vedic Astrology Webinar by Jyoti Sahu';
+  }, [showThankYou]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -135,6 +156,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (showThankYou) return;
     const existing = document.querySelector(`script[src="${EMBED_SCRIPT_URL}"]`);
     if (existing) return;
 
@@ -146,7 +168,19 @@ export default function App() {
     return () => {
       script.remove();
     };
-  }, []);
+  }, [showThankYou]);
+
+  const navigateHome = () => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+      setPathname('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  if (showThankYou) {
+    return <ThankYouPage onNavigateHome={navigateHome} />;
+  }
 
   const countdown = getCountdownParts(sessionDate, now);
   const pad = (val: number) => String(val).padStart(2, '0');
