@@ -1,0 +1,6 @@
+{
+  "name": "Veddic Vibe",
+  "description": "Live Saturday 5:00 PM Vedic wisdom webinar landing page with interactive curriculum preview, lead registration form, instant seat pass, and calendar invite download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
