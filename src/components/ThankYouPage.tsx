@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarPlus, Check, ExternalLink, ArrowLeft } from 'lucide-react';
 import { ResilientImage } from './ResilientImage';
 import {
@@ -6,6 +6,12 @@ import {
   getCountdownParts,
   getNextSaturdayAtFivePM,
 } from '../lib/webinar';
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-28_at_12.52.59_7a5d0dfd.jpeg';
 const IVORY_COSMOS_BG_URL = '/src/assets/images/hero_light_vedic_ivory_1798445557788.jpg';
@@ -22,8 +28,18 @@ interface ThankYouPageProps {
 export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
   const [calendarSaved, setCalendarSaved] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const hasTrackedConversionRef = useRef(false);
 
   const sessionDate = useMemo(() => getNextSaturdayAtFivePM(new Date()), []);
+
+  useEffect(() => {
+    if (hasTrackedConversionRef.current) return;
+    if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
+
+    hasTrackedConversionRef.current = true;
+    window.fbq('track', 'Lead');
+    window.fbq('track', 'CompleteRegistration');
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);

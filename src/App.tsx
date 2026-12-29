@@ -625,9 +625,17 @@ export default function App() {
       <footer className="bg-[#F3EEE5] text-[#5C554C] border-t border-[#E4D9C7] py-10">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="font-display text-[1.6rem] font-semibold tracking-[-0.01em] text-[#241F1B]">
-              VeddicVibe
-            </p>
+            <a
+              href="#top"
+              aria-label="VeddicVibe — Home"
+              className="block w-[140px] sm:w-[162px] aspect-[16/10] overflow-hidden shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8923A] rounded-sm"
+            >
+              <img
+                src={LOGO_URL}
+                alt="VeddicVibe — Learn. Predict. Build Your Legacy."
+                className="w-full h-full object-cover object-[50%_55%] mix-blend-multiply"
+              />
+            </a>
             <p className="text-[12px] tracking-[0.12em] uppercase text-[#8B1E24] mt-1">
               Learn. Predict. Build Your Legacy.
             </p>
