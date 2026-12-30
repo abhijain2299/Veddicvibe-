@@ -4,7 +4,7 @@ import { ResilientImage } from './ResilientImage';
 import {
   downloadCalendarInvite,
   getCountdownParts,
-  getNextSaturdayAtFivePM,
+  getUpcomingWebinarDate,
 } from '../lib/webinar';
 
 declare global {
@@ -30,7 +30,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
   const [now, setNow] = useState(() => new Date());
   const hasTrackedConversionRef = useRef(false);
 
-  const sessionDate = useMemo(() => getNextSaturdayAtFivePM(new Date()), []);
+  const sessionDate = useMemo(() => getUpcomingWebinarDate(), []);
 
   useEffect(() => {
     if (hasTrackedConversionRef.current) return;
@@ -50,19 +50,19 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
   const pad = (val: number) => String(val).padStart(2, '0');
 
   const handleAddToCalendar = () => {
-    const sessionDate = getNextSaturdayAtFivePM(new Date());
+    const targetSessionDate = getUpcomingWebinarDate();
     downloadCalendarInvite(
       {
-        passId: 'VV-SAT5PM',
+        passId: 'VV-JAN9',
         fullName: 'Guest',
         email: '',
         phone: '',
         intention: 'complete',
         question: '',
         registeredAt: new Date().toISOString(),
-        sessionDateIso: sessionDate.toISOString(),
+        sessionDateIso: targetSessionDate.toISOString(),
       },
-      sessionDate,
+      targetSessionDate,
     );
     setCalendarSaved(true);
   };
@@ -187,7 +187,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
 
           <p className="text-[16px] leading-[1.7] text-[#5C554C] max-w-[50ch] mx-auto mb-7">
             Thanks for registering for our live Vedic Astrology webinar on{' '}
-            <span className="font-medium text-[#241F1B]">Saturday at 05:00 pm</span>{' '}
+            <span className="font-medium text-[#241F1B]">Jan 9 Saturday at 05:00 pm</span>{' '}
             by Jyoti Sahu. For all updates and the webinar joining link, please join our official WhatsApp group below.
           </p>
 
@@ -196,7 +196,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
             <div>
               <p className="text-[11px] text-[#7A7062] mb-1">Date</p>
               <p className="font-display text-[1.25rem] font-semibold text-[#241F1B]">
-                Jan 2 Saturday
+                Jan 9 Saturday
               </p>
             </div>
             <div>
@@ -290,7 +290,7 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
                 className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 text-[14px] font-medium border border-[#E4DDD2] bg-[#FFFFFF] text-[#241F1B] rounded-sm hover:border-[#8B1E24] hover:text-[#8B1E24] transition-colors cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4" aria-hidden="true" />
-                {calendarSaved ? 'Calendar Reminder Saved' : 'Add Saturday 5:00 pm to Calendar'}
+                {calendarSaved ? 'Calendar Reminder Saved' : 'Add Jan 9 Saturday 5:00 pm to Calendar'}
               </button>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Calendar, Clock, Globe, Sparkles } from 'lucide-react';
 import { ResilientImage } from './components/ResilientImage';
 import { ThankYouPage } from './components/ThankYouPage';
-import { getCountdownParts, getNextSaturdayAtFivePM } from './lib/webinar';
+import { getCountdownParts, getUpcomingWebinarDate } from './lib/webinar';
 
 const EMBED_FORM_ID = 'JIlJx3SHGkYZ7dbXF6ZO';
 const EMBED_FORM_URL = `https://links.gonnagrow.in/widget/form/${EMBED_FORM_ID}`;
@@ -22,7 +22,7 @@ const SOCIAL_LINKS = {
 
 const WEBINAR_DETAILS = [
   { label: 'Session Type', value: 'Free Live Astrology Webinar', icon: Sparkles },
-  { label: 'Date', value: 'Jan 2 Saturday', icon: Calendar },
+  { label: 'Date', value: 'Jan 9 Saturday', icon: Calendar },
   { label: 'Time', value: '05:00 pm', icon: Clock },
   { label: 'Format', value: 'Online Session', icon: Globe },
 ] as const;
@@ -133,7 +133,7 @@ function isThankYouPath(pathname: string): boolean {
 export default function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
   const [now, setNow] = useState(() => new Date());
-  const sessionDate = useMemo(() => getNextSaturdayAtFivePM(new Date()), []);
+  const sessionDate = useMemo(() => getUpcomingWebinarDate(), []);
   const showThankYou = isThankYouPath(pathname);
 
   useEffect(() => {
@@ -364,7 +364,7 @@ export default function App() {
             <div className="lg:col-span-6 space-y-7">
               <div>
                 <p className="text-[13px] font-medium tracking-[0.02em] text-[#8B1E24] mb-4">
-                  Free Live Astrology Webinar · Jan 2 Saturday · 05:00 pm
+                  Free Live Astrology Webinar · Jan 9 Saturday · 05:00 pm
                 </p>
 
                 <h1 className="font-display text-[clamp(2.65rem,4.9vw,4.35rem)] font-medium leading-[1.03] tracking-[-0.02em] text-[#241F1B] mb-5">
@@ -381,7 +381,7 @@ export default function App() {
                 <div>
                   <p className="text-[11px] text-[#7A7062] mb-1">Date</p>
                   <p className="font-display text-[1.25rem] font-semibold text-[#241F1B] leading-tight">
-                    Jan 2 Sat
+                    Jan 9 Sat
                   </p>
                 </div>
                 <div>
@@ -454,7 +454,7 @@ export default function App() {
                     Reserve Your Free Seat
                   </h2>
                   <p className="text-[13px] text-[#696054] mt-1 tabular-nums">
-                    Free Live Astrology Webinar · Jan 2 Saturday · 05:00 pm
+                    Free Live Astrology Webinar · Jan 9 Saturday · 05:00 pm
                   </p>
                 </div>
                 <iframe
@@ -590,13 +590,13 @@ export default function App() {
 
             <div className="md:col-span-7 space-y-5">
               <p className="text-[13px] font-medium text-[#8B1E24]">
-                Jan 2 Saturday · 05:00 pm · Free Online Session
+                Jan 9 Saturday · 05:00 pm · Free Online Session
               </p>
               <h2 className="font-display text-[clamp(2rem,3.4vw,2.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#171412] max-w-[18ch]">
                 Ready to decode your birth chart with clarity?
               </h2>
               <p className="text-[15px] leading-[1.7] text-[#5C554C] max-w-[52ch]">
-                Seats for this live interactive session are complimentary. Complete the quick registration form above to secure your spot and join us live on Saturday at 05:00 pm.
+                Seats for this live interactive session are complimentary. Complete the quick registration form above to secure your spot and join us live on Jan 9 Saturday at 05:00 pm.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <button

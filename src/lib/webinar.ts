@@ -254,6 +254,15 @@ export function getNextSaturdayAtFivePM(now: Date = new Date()): Date {
   return target;
 }
 
+export function getUpcomingWebinarDate(now: Date = new Date()): Date {
+  const scheduled = new Date(2027, 0, 9, 17, 0, 0, 0); // Jan 9, 2027 (Saturday) 5:00 PM local time
+  const sessionEndMs = scheduled.getTime() + 90 * 60 * 1000;
+  if (now.getTime() <= sessionEndMs) {
+    return scheduled;
+  }
+  return getNextSaturdayAtFivePM(now);
+}
+
 export function formatSessionDate(date: Date): string {
   return date.toLocaleDateString('en-US', {
     weekday: 'long',
