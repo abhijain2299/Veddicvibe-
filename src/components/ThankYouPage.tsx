@@ -32,14 +32,13 @@ export function ThankYouPage({ onNavigateHome }: ThankYouPageProps) {
 
   const sessionDate = useMemo(() => getUpcomingWebinarDate(), []);
 
-  useEffect(() => {
-    if (hasTrackedConversionRef.current) return;
-    if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
+ useEffect(() => {
+  if (hasTrackedConversionRef.current) return;
+  if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
 
-    hasTrackedConversionRef.current = true;
-    window.fbq('track', 'Lead');
-    window.fbq('track', 'CompleteRegistration');
-  }, []);
+  hasTrackedConversionRef.current = true;
+  window.fbq('track', 'Lead');
+}, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000);
